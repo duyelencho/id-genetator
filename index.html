@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hayoole Education Project - ID Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for template-based approach */
+        .template-upload {
+            background: #fff7ed;
+            border: 2px dashed #f97316;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .template-upload label {
+            display: block;
+            cursor: pointer;
+            color: #ea580c;
+            font-weight: 600;
+        }
+        .template-upload small {
+            color: #9a3412;
+            display: block;
+            margin-top: 8px;
+        }
+        #idCardCanvas {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #7c3aed;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Section -->
+        <div class="input-section">
+            <h1>Student ID Card Generator</h1>
+            <p style="text-align: center; color: #10b981; font-weight: 600; margin-bottom: 15px;">
+                ✨ Template loaded! Just fill in student details below.
+            </p>
+            <form id="studentForm" class="form-container">
+                <div class="template-upload" style="background: #d1fae5; border-color: #10b981;">
+                    <label for="templateImage" style="color: #065f46;">
+                        ✅ Template Loaded Automatically
+                        <input type="file" id="templateImage" accept="image/*" style="display: none;">
+                    </label>
+                    <small style="color: #047857;">The default template is already loaded. You can optionally upload a different template by clicking here.</small>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentPhoto">Student Photo</label>
+                        <input type="file" id="studentPhoto" accept="image/*">
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Student ID Number</label>
+                        <input type="text" id="studentId" placeholder="e.g., 1328" value="1328">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g., NEBYAT LEGESSE NAMARO" value="NEBYAT LEGESSE NAMARO">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="text" id="phoneNumber" placeholder="e.g., 0907663920" value="0907663920">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="e.g., 15" value="15">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex">
+                            <option value="M">Male (M)</option>
+                            <option value="F">Female (F)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="grade">Grade</label>
+                        <input type="text" id="grade" placeholder="e.g., 9D" value="9D">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section">
+            <h2>ID Card Preview</h2>
+            <div class="id-card-container">
+                <canvas id="idCardCanvas" width="1024" height="560" style="cursor: default;"></canvas>
+                <div style="display:flex; justify-content:center; margin-top:12px;">
+                    <button id="downloadBtn" class="download-btn">Download ID Card</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin-top:10px;">
+                    <input id="csvInput" type="file" accept=".csv" style="padding:10px; border:1px solid #ddd; border-radius:6px;" />
+                    <button id="csvGenerateBtn" class="download-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">Generate IDs (CSV)</button>
+                </div>
+                <div id="bulkContainer" style="margin-top:20px; display:flex; flex-direction:column; gap:24px;"></div>
+                <div class="id-card" id="idCard" style="display: none;">
+                    <!-- Top Banner -->
+                    <div class="card-banner">
+                        <div class="banner-logo-left">
+                            <div class="logo-container">
+                                <div class="globe-logo">
+                                    <div class="globe"></div>
+                                    <div class="person-icon"></div>
+                                    <div class="hayoole-text">HAYOOLE</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="banner-text">
+                            <div class="project-name">HAYOOLE EDUCATION PROJECT</div>
+                            <div class="academy-name">FURA MODEL ACADEMY</div>
+                        </div>
+                        <div class="banner-logo-right">
+                            <div class="logo-container">
+                                <div class="book-icon">
+                                    <div class="book"></div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="amharic-text">ለተማ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+                        <div class="card-background">
+                            <div class="watermark-checkmark">✓</div>
+                            <div class="wave-pattern wave-bottom-left"></div>
+                            <div class="wave-pattern wave-top-right"></div>
+                        </div>
+                        
+                        <!-- Left Section: Photo and ID -->
+                        <div class="card-left">
+                            <div class="photo-container">
+                                <img id="previewPhoto" src="" alt="Student Photo" style="display: none;">
+                                <div class="photo-placeholder" id="photoPlaceholder">Photo</div>
+                            </div>
+                            <div class="id-bar">
+                                <span>STUDENT ID: <span id="previewId">1328</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Right Section: Info and QR -->
+                        <div class="card-right">
+                            <div class="info-section">
+                                <div class="info-item">
+                                    <span class="info-label">Student Name:</span>
+                                    <span class="info-value" id="previewName">NEBYAT LEGESSE NAMARO</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone Number:</span>
+                                    <span class="info-value" id="previewPhone">0907663920</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Age:</span>
+                                    <span class="info-value" id="previewAge">15</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Sex:</span>
+                                    <span class="info-value" id="previewSex">M</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Grade:</span>
+                                    <span class="info-value" id="previewGrade">9D</span>
+                                </div>
+                            </div>
+                            <div class="qr-container">
+                                <div id="qrCode"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="template-script.js?v=27"></script>
+    <footer style="margin-top:40px; text-align:center; color:#6b7280; font-size:14px;">
+        <div>Copy Right</div>
+        <div style="margin-top:4px;">Powered Letemari Technology</div>
+    </footer>
+</body>
+</html>
+

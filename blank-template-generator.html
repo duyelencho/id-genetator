@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Blank Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+        .instructions {
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .instructions h1 {
+            color: #7c3aed;
+            margin-bottom: 20px;
+        }
+        .instructions ol {
+            margin: 20px 0;
+            padding-left: 25px;
+        }
+        .instructions li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .btn-generate {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+        #templateCard {
+            transform: scale(0.8);
+            transform-origin: top center;
+        }
+        .info-value {
+            /* Make values invisible/transparent for blank template */
+            opacity: 0 !important;
+        }
+        #previewPhoto {
+            display: none !important;
+        }
+        #photoPlaceholder {
+            display: flex !important;
+        }
+        #qrCode {
+            opacity: 0 !important;
+        }
+        #previewId {
+            opacity: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h1>📄 Blank Template Generator</h1>
+        <p>This page shows a blank ID card template. Follow these steps to save it:</p>
+        <ol>
+            <li><strong>Right-click</strong> on the ID card below</li>
+            <li>Select <strong>"Save image as..."</strong> or <strong>"Screenshot"</strong></li>
+            <li>Save it to your computer</li>
+            <li>Use this image as your template in the main app</li>
+        </ol>
+        <p style="background: #eff6ff; padding: 15px; border-radius: 5px; border-left: 4px solid #3b82f6; margin-top: 20px;">
+            💡 <strong>Tip:</strong> You can also use your browser's screenshot tool or press <code>Print Screen</code> to capture just the card below.
+        </p>
+    </div>
+
+    <button class="btn-generate" onclick="captureTemplate()">📸 Download Blank Template</button>
+
+    <div id="templateCard">
+        <div class="id-card" id="idCard">
+            <!-- Top Banner -->
+            <div class="card-banner">
+                <div class="banner-logo-left">
+                    <div class="logo-container">
+                        <div class="globe-logo">
+                            <div class="globe"></div>
+                            <div class="person-icon"></div>
+                            <div class="hayoole-text">HAYOOLE</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-text">
+                    <div class="project-name">HAYOOLE EDUCATION PROJECT</div>
+                    <div class="academy-name">FURA MODEL ACADEMY</div>
+                </div>
+                <div class="banner-logo-right">
+                    <div class="logo-container">
+                        <div class="book-icon">
+                            <div class="book"></div>
+                            <div class="checkmark">✓</div>
+                        </div>
+                        <div class="amharic-text">ለተማ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body">
+                <div class="card-background">
+                    <div class="watermark-checkmark">✓</div>
+                    <div class="wave-pattern wave-bottom-left"></div>
+                    <div class="wave-pattern wave-top-right"></div>
+                </div>
+                
+                <!-- Left Section: Photo and ID -->
+                <div class="card-left">
+                    <div class="photo-container">
+                        <img id="previewPhoto" src="" alt="Student Photo" style="display: none;">
+                        <div class="photo-placeholder" id="photoPlaceholder">Photo</div>
+                    </div>
+                    <div class="id-bar">
+                        <span>STUDENT ID: <span id="previewId"></span></span>
+                    </div>
+                </div>
+
+                <!-- Right Section: Info and QR -->
+                <div class="card-right">
+                    <div class="info-section">
+                        <div class="info-item">
+                            <span class="info-label">Student Name:</span>
+                            <span class="info-value" id="previewName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phone Number:</span>
+                            <span class="info-value" id="previewPhone"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value" id="previewAge"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Sex:</span>
+                            <span class="info-value" id="previewSex"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Grade:</span>
+                            <span class="info-value" id="previewGrade"></span>
+                        </div>
+                    </div>
+                    <div class="qr-container">
+                        <div id="qrCode"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        function captureTemplate() {
+            const card = document.getElementById('idCard');
+            
+            html2canvas(card, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                logging: false,
+                width: 600,
+                height: 380
+            }).then(function(canvas) {
+                // Create download link
+                const link = document.createElement('a');
+                link.download = 'blank-id-card-template.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                alert('✅ Blank template downloaded! Now upload this file in the main app.');
+            }).catch(function(error) {
+                alert('⚠️ Screenshot failed. Please right-click on the card and save the image manually.');
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
